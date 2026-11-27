@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:simpleType name="TypRzadkosci">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Zwykla"/>
+      <xs:enumeration value="Rzadka"/>
+      <xs:enumeration value="Epicka"/>
+      <xs:enumeration value="Legendarna"/>
+      <xs:enumeration value="Czempion"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TypRodzajuKarty">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Jednostka"/>
+      <xs:enumeration value="Zaklecie"/>
+      <xs:enumeration value="Budynek"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TypKosztuEliksiru">
+    <xs:restriction base="xs:positiveInteger">
+      <xs:minInclusive value="1"/>
+      <xs:maxInclusive value="10"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TypNazwyWlasnej">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="2"/>
+      <xs:maxLength value="40"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TypSciezkiObrazka">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="img/[A-Za-z0-9_ .-]+\.(png|jpg|svg)"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TypKodZasobu">
+    <xs:restriction base="xs:ID">
+      <xs:pattern value="[A-Z]{2}-[0-9]{3}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TypArenyNumer">
+    <xs:restriction base="xs:positiveInteger">
+      <xs:minInclusive value="1"/>
+      <xs:maxInclusive value="23"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TypArenyTekst">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Treningowa"/>
+      <xs:enumeration value="Legendarna"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TypArenyUnia">
+    <xs:union memberTypes="TypArenyNumer TypArenyTekst"/>
+  </xs:simpleType>
+
+  <xs:simpleType name="TypListaPozwolonychEliksirow">
+    <xs:list itemType="TypKosztuEliksiru"/>
+  </xs:simpleType>
+
+  <xs:simpleType name="TypOsmiuKosztowTalii">
+    <xs:restriction base="TypListaPozwolonychEliksirow">
+      <xs:length value="8"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:attribute name="kod_zasobu" type="TypKodZasobu"/>
+
+  <xs:element name="data_dodania" type="xs:date"/>
+  <xs:element name="oficjalny_link" type="xs:anyURI"/>
+
+  <xs:attributeGroup name="AtrybutyWspolneElementu">
+    <xs:attribute ref="kod_zasobu" use="required"/>
+    <xs:attribute name="aktywny_w_sezonie" type="xs:boolean" default="true"/>
+  </xs:attributeGroup>
+
+  <xs:group name="GrupaZasobowMedialnych">
+    <xs:sequence>
+      <xs:element name="grafika" type="TypGrafika"/>
+      <xs:element ref="oficjalny_link"/>
+    </xs:sequence>
+  </xs:group>
+
+  <xs:complexType name="TypGrafika">
+    <xs:simpleContent>
+      <xs:extension base="TypSciezkiObrazka">
+        <xs:attribute name="opis_alternatywny" type="TypNazwyWlasnej" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="TypBazowyObiektuGry">
+    <xs:sequence>
+      <xs:element name="nazwa" type="TypNazwyWlasnej"/>
+      <xs:element ref="data_dodania"/>
+    </xs:sequence>
+    <xs:attributeGroup ref="AtrybutyWspolneElementu"/>
+  </xs:complexType>
+
+  <xs:complexType name="TypKarta">
+    <xs:complexContent>
+      <xs:extension base="TypBazowyObiektuGry">
+        <xs:sequence>
+          <xs:element name="koszt_eliksiru" type="TypKosztuEliksiru"/>
+          <xs:element name="arena_odblokowania" type="TypArenyUnia"/>
+          <xs:element name="statystyki">
+            <xs:complexType>
+              <xs:all>
+                <xs:element name="punkty_zycia">
+                  <xs:simpleType>
+                    <xs:restriction base="xs:positiveInteger">
+                      <xs:minInclusive value="1"/>
+                      <xs:maxInclusive value="10000"/>
+                    </xs:restriction>
+                  </xs:simpleType>
+                </xs:element>
+                <xs:element name="obrazenia">
+                  <xs:complexType>
+                    <xs:simpleContent>
+                      <xs:extension base="xs:positiveInteger">
+                        <xs:attribute name="typ_ataku" use="required">
+                          <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                              <xs:enumeration value="Ziemia"/>
+                              <xs:enumeration value="Powietrze"/>
+                              <xs:enumeration value="Ziemia_i_Powietrze"/>
+                              <xs:enumeration value="Obszarowe"/>
+                            </xs:restriction>
+                          </xs:simpleType>
+                        </xs:attribute>
+                      </xs:extension>
+                    </xs:simpleContent>
+                  </xs:complexType>
+                </xs:element>
+                <xs:element name="szybkosc_ataku" type="xs:decimal"/>
+              </xs:all>
+            </xs:complexType>
+          </xs:element>
+          <xs:group ref="GrupaZasobowMedialnych"/>
+        </xs:sequence>
+        <xs:attribute name="rzadkosc" type="TypRzadkosci" use="required"/>
+        <xs:attribute name="rodzaj" type="TypRodzajuKarty" use="required"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="TypEmotka">
+    <xs:complexContent>
+      <xs:extension base="TypBazowyObiektuGry">
+        <xs:sequence>
+          <xs:element name="bohater" type="TypNazwyWlasnej"/>
+          <xs:choice>
+            <xs:element name="zdobycie_sklep">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="cena_klejnoty">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:positiveInteger">
+                        <xs:minInclusive value="50"/>
+                        <xs:maxInclusive value="500"/>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="zdobycie_wyzwanie" type="TypNazwyWlasnej"/>
+          </xs:choice>
+          <xs:group ref="GrupaZasobowMedialnych"/>
+        </xs:sequence>
+        <xs:attribute name="animowana" type="xs:boolean" use="required"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="TypTalia">
+    <xs:sequence>
+      <xs:element name="nazwa_talii" type="TypNazwyWlasnej"/>
+      <xs:element name="archetyp">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="Cycle"/>
+            <xs:enumeration value="Beatdown"/>
+            <xs:enumeration value="Control"/>
+            <xs:enumeration value="Siege"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="koszty_kart_w_talii" type="TypOsmiuKosztowTalii"/>
+      <xs:element name="sredni_eliksir" type="xs:decimal"/>
+      <xs:element name="opis_taktyki">
+        <xs:complexType mixed="true">
+          <xs:sequence>
+            <xs:element name="kluczowa_karta" type="TypNazwyWlasnej" minOccurs="1" maxOccurs="3"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element ref="oficjalny_link"/>
+    </xs:sequence>
+    <xs:attribute ref="kod_zasobu" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="TypKolekcjaKart">
+    <xs:sequence>
+      <xs:element name="karta" type="TypKarta" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="TypKolekcjaEmotek">
+    <xs:sequence>
+      <xs:element name="emotka" type="TypEmotka" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="TypZestawTalii">
+    <xs:sequence>
+      <xs:element name="talia" type="TypTalia" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="clash_royale">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="kolekcja_kart" type="TypKolekcjaKart"/>
+        <xs:element name="kolekcja_emotek" type="TypKolekcjaEmotek"/>
+        <xs:element name="popularne_talie" type="TypZestawTalii"/>
+      </xs:sequence>
+      <xs:attribute name="wersja_gry" type="xs:string" use="required"/>
+      <xs:attribute name="autor_projektu" type="TypNazwyWlasnej" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

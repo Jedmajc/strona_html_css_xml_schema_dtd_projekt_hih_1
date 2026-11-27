@@ -1,0 +1,169 @@
+#top {
+  width: 95vw;
+  margin: 0 auto;
+  font-family: Arial, sans-serif;
+}
+
+.hdr,
+.ftr {
+  background: #ddd;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #000;
+  font-weight: bold;
+}
+
+.logo-img {
+  height: 36px;
+  width: auto;
+}
+
+.menu,
+.sub {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu {
+  display: flex;
+  gap: 15px;
+}
+
+.menu li {
+  position: relative;
+}
+
+.menu a {
+  display: block;
+  padding: 6px 10px;
+  text-decoration: none;
+  color: #000;
+  transition: background-color 0.25s ease;
+}
+
+.menu a:hover,
+.menu a:focus {
+  background: #bbb;
+}
+
+.aktywna {
+  font-weight: bold;
+  border-bottom: 2px solid #000;
+}
+
+.sub {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #eee;
+  min-width: 120px;
+}
+
+.dropdown:hover .sub {
+  display: block;
+}
+
+.content {
+  padding: 15px;
+  background: #ffffff;
+}
+
+.dlugi-tekst p::first-letter {
+  font-size: 1.4em;
+  font-weight: bold;
+}
+
+.galeria {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.miniatura img {
+  width: 120px;
+  height: auto;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.miniatura img:hover {
+  transform: scale(1.25);
+}
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  justify-content: center;
+  align-items: center;
+  animation: pojawienie 0.25s ease;
+}
+
+.lightbox:target {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 80vw;
+  max-height: 80vh;
+}
+
+.zamknij {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: #fff;
+  font-size: 28px;
+  text-decoration: none;
+}
+
+@keyframes pojawienie {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+table,
+th,
+td {
+  border: 1px solid #000;
+  border-collapse: collapse;
+  padding: 6px;
+}
+
+.pole {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 650px) {
+  .hdr,
+  .ftr {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .menu {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .sub {
+    position: static;
+  }
+}

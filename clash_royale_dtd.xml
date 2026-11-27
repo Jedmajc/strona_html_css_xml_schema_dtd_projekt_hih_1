@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE clash_royale SYSTEM "clash_royale.dtd">
+<clash_royale wersja_gry="2026.1" autor_projektu="Jedrzej Majchrzak">
+
+  <kolekcja_kart>
+    <karta kod_zasobu="KA-001" aktywny_w_sezonie="true" rzadkosc="Zwykla" rodzaj="Jednostka">
+      <nazwa>Bats</nazwa>
+      <data_dodania>2017-07-07</data_dodania>
+      <koszt_eliksiru>2</koszt_eliksiru>
+      <arena_odblokowania>5</arena_odblokowania>
+      <statystyki>
+        <punkty_zycia>81</punkty_zycia>
+        <obrazenia typ_ataku="Ziemia_i_Powietrze">81</obrazenia>
+        <szybkosc_ataku>1.3</szybkosc_ataku>
+      </statystyki>
+      <grafika opis_alternatywny="Karta Bats">img/Card_Bats.png</grafika>
+      <oficjalny_link>https://supercell.com/en/games/clashroyale/</oficjalny_link>
+    </karta>
+
+    <karta kod_zasobu="KA-002" aktywny_w_sezonie="true" rzadkosc="Rzadka" rodzaj="Zaklecie">
+      <nazwa>Fireball</nazwa>
+      <data_dodania>2016-01-04</data_dodania>
+      <koszt_eliksiru>4</koszt_eliksiru>
+      <arena_odblokowania>Treningowa</arena_odblokowania>
+      <statystyki>
+        <punkty_zycia>1</punkty_zycia>
+        <obrazenia typ_ataku="Obszarowe">689</obrazenia>
+        <szybkosc_ataku>1.0</szybkosc_ataku>
+      </statystyki>
+      <grafika opis_alternatywny="Karta Fireball">img/Card_Fireball.png</grafika>
+      <oficjalny_link>https://supercell.com/en/games/clashroyale/</oficjalny_link>
+    </karta>
+
+    <karta kod_zasobu="KA-003" aktywny_w_sezonie="true" rzadkosc="Legendarna" rodzaj="Zaklecie">
+      <nazwa>The Log</nazwa>
+      <data_dodania>2016-07-04</data_dodania>
+      <koszt_eliksiru>2</koszt_eliksiru>
+      <arena_odblokowania>11</arena_odblokowania>
+      <statystyki>
+        <punkty_zycia>1</punkty_zycia>
+        <obrazenia typ_ataku="Ziemia">290</obrazenia>
+        <szybkosc_ataku>1.0</szybkosc_ataku>
+      </statystyki>
+      <grafika opis_alternatywny="Karta The Log">img/Card_The Log.png</grafika>
+      <oficjalny_link>https://supercell.com/en/games/clashroyale/</oficjalny_link>
+    </karta>
+
+    <karta kod_zasobu="KA-004" aktywny_w_sezonie="true" rzadkosc="Epicka" rodzaj="Jednostka">
+      <nazwa>Witch</nazwa>
+      <data_dodania>2016-01-04</data_dodania>
+      <koszt_eliksiru>5</koszt_eliksiru>
+      <arena_odblokowania>2</arena_odblokowania>
+      <statystyki>
+        <punkty_zycia>838</punkty_zycia>
+        <obrazenia typ_ataku="Ziemia_i_Powietrze">134</obrazenia>
+        <szybkosc_ataku>1.1</szybkosc_ataku>
+      </statystyki>
+      <grafika opis_alternatywny="Karta Witch">img/Card_Witch.png</grafika>
+      <oficjalny_link>https://supercell.com/en/games/clashroyale/</oficjalny_link>
+    </karta>
+  </kolekcja_kart>
+
+  <kolekcja_emotek>
+    <emotka kod_zasobu="EM-001" aktywny_w_sezonie="true" animowana="true">
+      <nazwa>King Share Cry</nazwa>
+      <data_dodania>2018-06-20</data_dodania>
+      <bohater>King</bohater>
+      <zdobycie_sklep>
+        <cena_klejnoty>250</cena_klejnoty>
+      </zdobycie_sklep>
+      <grafika opis_alternatywny="Emotka King Cry">img/Emote_King_ShareCry.png</grafika>
+      <oficjalny_link>https://supercell.com/</oficjalny_link>
+    </emotka>
+
+    <emotka kod_zasobu="EM-002" aktywny_w_sezonie="true" animowana="true">
+      <nazwa>Golem Sus Rock</nazwa>
+      <data_dodania>2023-03-15</data_dodania>
+      <bohater>Golem</bohater>
+      <zdobycie_wyzwanie>Specjalne wyzwanie sezonowe</zdobycie_wyzwanie>
+      <grafika opis_alternatywny="Emotka Golem">img/emotes_golem_susrock_dl.png</grafika>
+      <oficjalny_link>https://supercell.com/</oficjalny_link>
+    </emotka>
+
+    <emotka kod_zasobu="EM-003" aktywny_w_sezonie="false" animowana="true">
+      <nazwa>Boss Bandit No</nazwa>
+      <data_dodania>2025-04-07</data_dodania>
+      <bohater>Boss Bandit</bohater>
+      <zdobycie_sklep>
+        <cena_klejnoty>250</cena_klejnoty>
+      </zdobycie_sklep>
+      <grafika opis_alternatywny="Emotka Boss Bandit">img/emotes_bossbandit_no_dl.png</grafika>
+      <oficjalny_link>https://supercell.com/</oficjalny_link>
+    </emotka>
+  </kolekcja_emotek>
+
+  <popularne_talie>
+    <talia kod_zasobu="TA-001">
+      <nazwa_talii>Hog 2.6 Cycle</nazwa_talii>
+      <archetyp>Cycle</archetyp>
+      <koszty_kart_w_talii>4 4 2 1 1 2 4 3</koszty_kart_w_talii>
+      <sredni_eliksir>2.6</sredni_eliksir>
+      <opis_taktyki>Szybka rotacja z wykorzystaniem <kluczowa_karta>Hog Rider</kluczowa_karta> oraz zaklecia <kluczowa_karta>Fireball</kluczowa_karta> do obijania wiezy.</opis_taktyki>
+      <oficjalny_link>https://supercell.com/en/games/clashroyale/</oficjalny_link>
+    </talia>
+
+    <talia kod_zasobu="TA-002">
+      <nazwa_talii>Classic Log Bait</nazwa_talii>
+      <archetyp>Control</archetyp>
+      <koszty_kart_w_talii>3 3 3 3 2 5 4 1</koszty_kart_w_talii>
+      <sredni_eliksir>3.1</sredni_eliksir>
+      <opis_taktyki>Wymuszanie uzycia zaklecia <kluczowa_karta>The Log</kluczowa_karta> przez przeciwnika i kontratak karta <kluczowa_karta>Goblin Barrel</kluczowa_karta>.</opis_taktyki>
+      <oficjalny_link>https://supercell.com/en/games/clashroyale/</oficjalny_link>
+    </talia>
+  </popularne_talie>
+
+</clash_royale>

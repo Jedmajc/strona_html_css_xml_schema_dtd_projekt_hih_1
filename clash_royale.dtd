@@ -1,0 +1,62 @@
+<!ENTITY % typ_logiczny "(true|false)">
+<!ENTITY % typ_rzadkosci "(Zwykla|Rzadka|Epicka|Legendarna|Czempion)">
+
+<!ELEMENT clash_royale (kolekcja_kart, kolekcja_emotek, popularne_talie)>
+<!ATTLIST clash_royale
+  wersja_gry CDATA #REQUIRED
+  autor_projektu CDATA #REQUIRED
+>
+
+<!ELEMENT kolekcja_kart (karta+)>
+<!ELEMENT karta (nazwa, data_dodania, koszt_eliksiru, arena_odblokowania, statystyki, grafika, oficjalny_link)>
+<!ATTLIST karta
+  kod_zasobu ID #REQUIRED
+  aktywny_w_sezonie %typ_logiczny; "true"
+  rzadkosc %typ_rzadkosci; #REQUIRED
+  rodzaj (Jednostka|Zaklecie|Budynek) #REQUIRED
+>
+
+<!ELEMENT nazwa (#PCDATA)>
+<!ELEMENT data_dodania (#PCDATA)>
+<!ELEMENT koszt_eliksiru (#PCDATA)>
+<!ELEMENT arena_odblokowania (#PCDATA)>
+
+<!ELEMENT statystyki (punkty_zycia, obrazenia, szybkosc_ataku)>
+<!ELEMENT punkty_zycia (#PCDATA)>
+<!ELEMENT obrazenia (#PCDATA)>
+<!ATTLIST obrazenia
+  typ_ataku (Ziemia|Powietrze|Ziemia_i_Powietrze|Obszarowe) #REQUIRED
+>
+<!ELEMENT szybkosc_ataku (#PCDATA)>
+
+<!ELEMENT grafika (#PCDATA)>
+<!ATTLIST grafika
+  opis_alternatywny CDATA #REQUIRED
+>
+<!ELEMENT oficjalny_link (#PCDATA)>
+
+<!ELEMENT kolekcja_emotek (emotka+)>
+<!ELEMENT emotka (nazwa, data_dodania, bohater, (zdobycie_sklep|zdobycie_wyzwanie), grafika, oficjalny_link)>
+<!ATTLIST emotka
+  kod_zasobu ID #REQUIRED
+  aktywny_w_sezonie %typ_logiczny; "true"
+  animowana %typ_logiczny; "true"
+>
+
+<!ELEMENT bohater (#PCDATA)>
+<!ELEMENT zdobycie_sklep (cena_klejnoty)>
+<!ELEMENT cena_klejnoty (#PCDATA)>
+<!ELEMENT zdobycie_wyzwanie (#PCDATA)>
+
+<!ELEMENT popularne_talie (talia+)>
+<!ELEMENT talia (nazwa_talii, archetyp, koszty_kart_w_talii, sredni_eliksir, opis_taktyki, oficjalny_link)>
+<!ATTLIST talia
+  kod_zasobu ID #REQUIRED
+>
+
+<!ELEMENT nazwa_talii (#PCDATA)>
+<!ELEMENT archetyp (#PCDATA)>
+<!ELEMENT koszty_kart_w_talii (#PCDATA)>
+<!ELEMENT sredni_eliksir (#PCDATA)>
+<!ELEMENT opis_taktyki (#PCDATA|kluczowa_karta)*>
+<!ELEMENT kluczowa_karta (#PCDATA)>
